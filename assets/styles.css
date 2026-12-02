@@ -81,6 +81,8 @@ h2 svg { color: var(--muted); width: 20px; height: 20px; }
 .news-list { list-style: none; padding: 0; margin: 0; }
 .news-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 20px; padding: 10px 0; font-size: 15px; }
 .news-list time { color: var(--muted); font-size: 13px; line-height: 1.95; font-variant-numeric: tabular-nums; }
+.service { grid-column: 1 / -1; grid-row: 6; padding-top: 28px; border-top: 1px solid var(--line); }
+.service p { margin: 0; font-size: 15px; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 22px; padding-bottom: 30px; font-size: 12px; color: var(--muted); }
 .site-footer p { margin: 0; }
 

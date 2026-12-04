@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:05.080 --> 00:00:09.420
+We treat the map as a virtual reference robot
+with anchors as its tags,
+
+00:00:09.460 --> 00:00:13.140
+unifying both tasks
+through relative pose estimation.
+
+00:00:13.680 --> 00:00:17.130
+Conditional diffusion captures
+several plausible poses.
+
+00:00:17.360 --> 00:00:20.400
+Memory carries earlier evidence
+across windows.
+
+00:00:20.580 --> 00:00:22.900
+Each update starts from fresh noise.
+
+00:00:23.080 --> 00:00:27.380
+A typed graph network combines
+recent observations with stored memory.
+
+00:00:27.880 --> 00:00:33.170
+The denoiser predicts poses and tag positions
+and matches anonymous bearings to robots.
+
+00:00:33.450 --> 00:00:36.930
+Optional geometric guidance
+refines the final samples.
+
+00:00:37.080 --> 00:00:41.020
+We pretrain on over four thousand
+real and simulated sequences,
+
+00:00:41.100 --> 00:00:42.700
+with up to eight robots.
+
+00:00:44.180 --> 00:00:47.750
+All these configurations
+share the same graph denoiser.
+
+00:00:49.080 --> 00:00:53.120
+Diffusion samples trace a ring of positions
+at the measured range.
+
+00:00:54.160 --> 00:00:58.920
+Within the observation window, ranges
+and motion narrow the possible positions.
+
+00:00:59.080 --> 00:01:04.500
+On the right, recurrent memory retains evidence
+even after observations leave the window.
+
+00:01:06.080 --> 00:01:08.800
+Without memory, the samples spread out again.
+
+00:01:09.030 --> 00:01:13.990
+With memory, they stay more concentrated
+and closer to the true position on average.
+
+00:01:14.870 --> 00:01:19.900
+For the localization benchmark, we fine-tune
+on one trajectory per target scene.
+
+00:01:20.270 --> 00:01:25.020
+In this tunnel, a drone measures
+ultra-wideband ranges to fixed anchors.
+
+00:01:26.270 --> 00:01:30.470
+In the upper right, our estimate is orange
+and ground truth is dashed.
+
+00:01:30.810 --> 00:01:35.230
+The two stay close as the drone hovers
+and then flies back through the tunnel.
+
+00:01:37.880 --> 00:01:42.390
+The filter recovers the full flight path
+without a supplied starting pose.
+
+00:01:43.410 --> 00:01:48.860
+In real-world multi-robot localization, we track
+two ground robots relative to a third.
+
+00:01:49.150 --> 00:01:53.660
+Each anonymous bearing gives a direction
+without identifying the observed robot.
+
+00:01:53.880 --> 00:01:58.900
+The filter infers which robot each bearing
+belongs to while estimating both poses.
+
+00:01:59.210 --> 00:02:02.330
+The blue and green paths
+closely follow ground truth.
+
+00:02:04.050 --> 00:02:09.690
+Without visual bearings, the filter relies
+on inter-robot ranges and local odometry.
+
+00:02:10.070 --> 00:02:14.340
+Several relative poses can fit
+the same instantaneous ranges.
+
+00:02:14.480 --> 00:02:17.140
+As the robots turn, their ranges change.
+
+00:02:17.420 --> 00:02:22.490
+Combined with local odometry, these changes
+let the filter keep track of both paths.
+
+00:02:23.680 --> 00:02:28.680
+Anonymous bearings help resolve this ambiguity
+and improve position accuracy.
+
+00:02:28.880 --> 00:02:34.510
+Across the benchmark, our model achieves the
+lowest average position and rotation errors.
+
+00:02:35.480 --> 00:02:40.860
+In zero-shot closed-loop simulations, four robots
+start with unknown relative poses.
+
+00:02:41.140 --> 00:02:44.820
+The pretrained filter estimates these poses
+as the robots move.
+
+00:02:44.970 --> 00:02:48.670
+Three followers must reach assigned goals,
+track a formation,
+
+00:02:48.850 --> 00:02:51.360
+or circle a fixed or moving reference.
+
+00:02:51.660 --> 00:02:56.330
+The team completes all four tasks
+using relative pose estimates for feedback.

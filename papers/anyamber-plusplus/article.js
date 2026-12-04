@@ -75,6 +75,16 @@ function setupDemoPlayback() {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const viewer = document.getElementById("figure-viewer");
+  if (!reducedMotion.matches && !navigator.connection?.saveData) {
+    const warmup = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.preload = "auto";
+        warmup.unobserve(target);
+      }
+    }, {rootMargin: "400px 0px"});
+    for (const video of demos.keys()) warmup.observe(video);
+  }
   function update() {
     const obscured = document.hidden || viewer.open;
     for (const [video, state] of demos) {

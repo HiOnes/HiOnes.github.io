@@ -10,7 +10,8 @@ My research interests include robotics, perception, localization, and world mode
 
 - **AnyAmber++: Diffusion Filtering with Recurrent Conditioning for Versatile Anonymous Bearing and Range based Localization**<br>
   **Si Wang**, Yanjun Cao, Haojian Lu, Rong Xiong, Yue Wang<br>
-  Manuscript, 2026.<br>
+  arXiv preprint, 2026.<br>
+  [arXiv](https://arxiv.org/pdf/2612.06974) · [Project Page](https://hiones.github.io/papers/anyamber-plusplus/)<br>
   A diffusion filter with recurrent conditioning for single-robot absolute and multi-robot relative localization without an initial pose prior, jointly estimating poses and anonymous bearing associations from ranges, odometry, and optional bearings.
 
 - **AnyAmber: A Generalist for Versatile Anonymous Bearing and Range Based Position Tracking**  
@@ -45,6 +46,10 @@ My research interests include robotics, perception, localization, and world mode
 
 Reviewer for IEEE T-RO, ICRA, and IROS.
 
+## Beyond Research
+
+I am captain of the Zhejiang University men's football team. With the team, I won the Zhejiang provincial university men's football league championship (Division A) in 2020 and 2021, and the men's football championship at the Zhejiang Provincial University Games in 2022.
+
 ## Local Preview and Maintenance
 
 Open `index.html` directly in a browser. No build, server, CDN, or package installation is needed to view the site.
@@ -54,7 +59,7 @@ Open `index.html` directly in a browser. No build, server, CDN, or package insta
 - English content lives in `index.html`; Chinese translations live in `assets/site.js`. Keep both updated together. Paper titles and author lists retain their published spelling.
 - Paper PDFs are hosted by RSS or arXiv. The RA-L paper links to IEEE Xplore and DBLP. Local paper, overview, and poster PDFs have been removed; ignore rules prevent them from being reintroduced accidentally.
 - AnyAmber uses the original [experiment animation](https://github.com/HiOnes/AnyAmber/blob/main/assets/experiment-demo.gif) from its code repository, stored as `assets/anyamber-experiment.gif` (697 x 480, approximately 7.6 MB). It loads lazily and supports the same image enlargement as the other figures.
-- AnyAmber++ is listed as a manuscript without naming a submission venue. Its author order is confirmed by the author; no manuscript or code link is published. `assets/anyamberpp-teaser.png` is a full, uncropped rendering of `figures/teaser-compact-v1.pdf`, the teaser used in the manuscript; the source manuscript and PDF remain outside this website repository.
+- AnyAmber++ is listed as an arXiv preprint without naming a submission venue. The arXiv link opens the hosted PDF (`2612.06974`) directly, alongside a separate project-page link. Its author order is confirmed by the author. `assets/anyamberpp-teaser.png` is a full, uncropped rendering of `figures/teaser-compact-v1.pdf`, the teaser used in the manuscript.
 - `.preview/` contains the local A/B comparison pages and screenshots and is excluded from publication.
 - The private CV is maintained only in `Resume/resume-latex/`: edit `resume.tex` and compile `resume.pdf` there. Do not create a second root-level PDF. The entire `Resume/` directory is ignored by Git because it contains private contact details; do not add a public download link. See `Resume/README.md` for local maintenance instructions.
 

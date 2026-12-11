@@ -8,17 +8,19 @@
     biography: '个人简介', publications: '学术论文', news: '最新动态',
     serviceNav: '学术服务', service: '学术服务',
     reviewing: '担任 IEEE T-RO、ICRA、IROS 审稿人。',
+    beyondResearch: '科研之外',
+    football: '我是浙江大学校男子足球队队长，随队获得浙江省大学生男子甲组足球校园联赛冠军（2020、2021），以及浙江省大学生运动会男子足球比赛冠军（2022）。',
     affiliation: '浙江大学 · 控制科学与工程博士生',
     contact: '联系方式与学术主页', email: '邮箱', portrait: '王斯的照片',
     bioEducation: '我是浙江大学控制科学与工程学院博士生，导师为<a href="https://ywang-zju.github.io/" target="_blank" rel="noreferrer">王越</a>教授和<a href="https://person.zju.edu.cn/en/rongxiong" target="_blank" rel="noreferrer">熊蓉</a>教授。',
     bioResearch: '我的研究兴趣包括机器人、感知、定位与世界模型，主要研究面向真实环境机器人的学习式定位与多传感器融合方法。',
-    statusAnyamberpp: '研究稿件 · 2026',
+    statusAnyamberpp: 'arXiv 预印本 · 2026',
     summaryAnyamberpp: '基于循环条件的扩散滤波框架，无需初始位姿先验，利用测距、里程计及可选的方位观测，联合估计位姿与匿名方位关联，统一实现单机器人绝对定位和多机器人相对定位。',
     summaryAnyamber: '面向匿名方位与距离观测的通用神经定位框架，适用于不同机器人数量、锚点配置、UWB 布局与观测条件。',
     summaryNrio: '融合 UWB 测距与惯性里程计的神经网络框架，适用于复杂环境、灵活的锚点或标签布局，以及稀疏测距约束。',
     summaryVirgil: '端到端多机器人视觉与测距融合相对定位框架，将图神经网络数据关联与可微位姿图优化相结合。',
     summarySparse: '通过稀疏层次化激光雷达束调整，实现多机器人系统中高精度、低延迟的协同定位与建图。',
-    proceedings: '官方论文集', code: '代码',
+    proceedings: '官方论文集', code: '代码', projectPage: '项目主页',
     newsRss: '<strong>AnyAmber</strong> 被 Robotics: Science and Systems（RSS 2026）录用。',
     newsIros: '<strong>Mr. Virgil</strong> 被 IEEE/RSJ 智能机器人与系统国际会议（IROS 2025）录用。',
     newsRal: '<strong>Sparse Hierarchical LiDAR Bundle Adjustment</strong> 刊载于 IEEE Robotics and Automation Letters（RA-L 2025）六月刊。',
@@ -52,8 +54,8 @@
   });
 
   const header = document.querySelector('.site-header');
-  const sections = [...document.querySelectorAll('main section[id]')];
   const navLinks = [...document.querySelectorAll('.nav a')];
+  const sections = navLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
   let headerHeight = header.getBoundingClientRect().height;
   function updateHeaderHeight() {
     headerHeight = header.getBoundingClientRect().height;
@@ -62,7 +64,7 @@
   function readingPosition() {
     if (window.scrollY < 20) return null;
     // Keep the visible paper or news item anchored when translated text changes height.
-    const candidates = [...document.querySelectorAll('.biography, .publication, .news-list li, .service')];
+    const candidates = [...document.querySelectorAll('.biography, .publication, .news-list li, .service, .beyond-research')];
     const visible = candidates.filter(node => node.getBoundingClientRect().bottom > headerHeight + 24);
     const element = visible.sort((a, b) => Math.abs(a.getBoundingClientRect().top - headerHeight - 24) - Math.abs(b.getBoundingClientRect().top - headerHeight - 24))[0];
     return element ? { element, offset: element.getBoundingClientRect().top } : null;

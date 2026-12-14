@@ -14,6 +14,11 @@ My research interests include robotics, perception, localization, and world mode
   [arXiv](https://arxiv.org/pdf/2612.06974) · [Project Page](https://hiones.github.io/papers/anyamber-plusplus/)<br>
   A diffusion filter with recurrent conditioning for single-robot absolute and multi-robot relative localization without an initial pose prior, jointly estimating poses and anonymous bearing associations from ranges, odometry, and optional bearings.
 
+- **PccDiffuser: Multi-solution Motion Planning for Continuum Robots**<br>
+  Ke Qiu, Sifan Chen, **Si Wang**, Rong Xiong, Yue Wang, Haojian Lu<br>
+  arXiv preprint, 2026.<br>
+  [arXiv](https://arxiv.org/pdf/2609.09745) · [Code](https://github.com/qiuke-qiuke/pcc_diffuser)
+
 - **AnyAmber: A Generalist for Versatile Anonymous Bearing and Range Based Position Tracking**  
   **Si Wang**, Yanmei Jiao, Yanjun Cao, Rong Xiong, Yue Wang  
   Robotics: Science and Systems (RSS), 2026.<br>
@@ -41,6 +46,7 @@ My research interests include robotics, perception, localization, and world mode
 - **2025.06**: Sparse Hierarchical LiDAR Bundle Adjustment was published in IEEE Robotics and Automation Letters 2025 (RA-L 2025).
 - **2025.01**: Neural Ranging Inertial Odometry was accepted to IEEE International Conference on Robotics and Automation 2025 (ICRA 2025).
 - **2023.07**: ZJUNlict won the RoboCup China Open 2023 Small Size League championship and the RoboCup 2023 Small Size League world runner-up.
+- **2022.07**: ZJUNlict won the small-size robot soccer team championship at the 6th Zhejiang Provincial Collegiate Robotics Competition.
 
 ## Service
 

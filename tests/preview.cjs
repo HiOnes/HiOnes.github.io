@@ -56,15 +56,26 @@ async function checkGeometry(page) {
           await ready(page);
           assert.equal(await page.locator('html').getAttribute('data-layout'), layout);
           assert.equal(await page.locator('html').getAttribute('lang'), language === 'zh' ? 'zh-CN' : 'en');
-          assert.equal(await page.locator('.publication').count(), 5);
-          assert.equal(await page.locator('.news-list li').count(), 5);
+          assert.equal(await page.locator('.publication').count(), 6);
+          assert.equal(await page.locator('.news-list li').count(), 6);
+          assert.match(await page.locator('time[datetime="2022-07"] + span').textContent(), language === 'zh' ? /浙江省.*团体对抗赛冠军/ : /championship.*Zhejiang/);
           assert.equal(await page.locator('[data-i18n="newsPublished"]').count(), 0);
           assert.equal(await page.locator('[data-i18n="newsRss"]').count(), 1);
           assert.equal(await page.locator('.contact-links svg').count(), 3);
           assert.equal(await page.locator('a[href^="papers/"], a[href^="tel:"], a[href*="resume.pdf"], a[href^="Resume/"]').count(), 0);
           const titles = await page.locator('.publication h3').allTextContents();
           assert.equal(titles[0], 'AnyAmber++: Diffusion Filtering with Recurrent Conditioning for Versatile Anonymous Bearing and Range based Localization');
-          assert(titles[1].startsWith('AnyAmber: A Generalist'));
+          assert.equal(titles[1], 'PccDiffuser: Multi-solution Motion Planning for Continuum Robots');
+          assert(titles[2].startsWith('AnyAmber: A Generalist'));
+          const pcc = page.locator('#pccdiffuser');
+          assert.equal(await pcc.locator('.venue').textContent(), language === 'zh' ? 'arXiv 预印本 · 2026' : 'arXiv preprint · 2026');
+          assert.equal(await pcc.locator('.authors').textContent(), 'Ke Qiu, Sifan Chen, Si Wang, Rong Xiong, Yue Wang, Haojian Lu');
+          assert.equal(await pcc.locator('.authors strong').textContent(), 'Si Wang');
+          assert.match(await pcc.locator('.paper-summary').textContent(), language === 'zh' ? /连续体机器人/ : /continuum robots/);
+          assert.deepEqual(await pcc.locator('.paper-links a').evaluateAll(links => links.map(link => link.href)), ['https://arxiv.org/pdf/2609.09745', 'https://github.com/qiuke-qiuke/pcc_diffuser']);
+          for (const preprint of await page.locator('.publication:has([data-i18n="preprint2026"])').all()) {
+            assert.doesNotMatch(await preprint.textContent(), /under review|submitted|在审|投稿/i);
+          }
           assert.deepEqual(await page.locator('#anyamberpp .paper-links a').evaluateAll(links => links.map(link => link.href)), ['https://arxiv.org/pdf/2612.06974', 'https://hiones.github.io/papers/anyamber-plusplus/']);
           assert.deepEqual(await page.locator('#anyamberpp .paper-links a').allTextContents(), ['arXiv', language === 'zh' ? '项目主页' : 'Project Page']);
           assert.equal(await page.locator('#anyamberpp .paper-links svg').count(), 2);
@@ -195,7 +206,8 @@ async function checkGeometry(page) {
     const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const fallback = await noJs.newPage();
     await fallback.goto(base);
-    assert.equal(await fallback.locator('.publication').count(), 5);
+    assert.equal(await fallback.locator('.publication').count(), 6);
+    assert.equal(await fallback.locator('#pccdiffuser .venue').textContent(), 'arXiv preprint · 2026');
     assert.equal(await fallback.locator('#anyamberpp .venue').textContent(), 'arXiv preprint · 2026');
     assert.deepEqual(await fallback.locator('#anyamberpp .paper-links a').allTextContents(), ['arXiv', 'Project Page']);
     assert.doesNotMatch(await fallback.locator('body').textContent(), /submitted|投稿/i);
